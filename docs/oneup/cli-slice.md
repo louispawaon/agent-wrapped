@@ -178,7 +178,7 @@ Status values:
 | Decision | Status | Notes |
 |---|---|---|
 | Persona calibration | Accepted for now | Draft thresholds ship; calibrate against real usage later |
-| Working product/CLI name | Resolved | Package and command are `agent-wrapped` |
+| Working product/CLI name | Resolved | Package is `@louispawaon/agent-wrapped`; command is `agent-wrapped` |
 | Current-streak anchor | Accepted | Run ends at `period.end` or `period.end - 1`; otherwise 0 |
 | Timezone default | Accepted | Host IANA timezone; `--timezone` override; recorded |
 | Empty/low-data behavior | Resolved | Soft path: empty data gets a friendly error and no file; low data still produces `Your Year` with a `THIN_DATA` note |
@@ -364,7 +364,7 @@ Remaining limitations: Linux/Windows CI execution is pending; no real local usag
 
 **Rebrand — 2026-12-05**
 
-- Package name, bin, and help text are now `agent-wrapped`; the terminal summary header displays `Agent Wrapped`. The repo folder remains `llm-wrapped`; `package-lock.json` was regenerated.
+- Package name is `@louispawaon/agent-wrapped`; bin and help text remain `agent-wrapped` and the terminal summary header displays `Agent Wrapped`. The repo folder remains `llm-wrapped`; `package-lock.json` was regenerated.
 - `llm-wrapped` is already taken on npm (v1.2.0); `agent-wrapped` is available.
 - `npm test` — 7 test files, 65 tests passed. `agent-wrapped --help` and the real run use the new name.
 - The persona brand-systems text was updated to Agent Wrapped; the generated PNGs still carry the old name and need regeneration before publishing.
