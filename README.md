@@ -4,7 +4,7 @@ A local, private year-in-review for coding-agent usage.
 
 Agent Wrapped reads the usage records your coding agents already keep on disk, summarizes your 2026, and writes an aggregate JSON snapshot you can use for cards, charts, or your own tools. Nothing is uploaded.
 
-**Status:** 0.1.0, early pre-release. Run it with `npx @louispawaon/agent-wrapped`.
+**Status:** 0.1.0, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
 
 ## What it does
 
@@ -34,7 +34,7 @@ No separate `ccusage` install is needed: it is a pinned dependency. You can over
 Run it without installing:
 
 ```sh
-npx @louispawaon/agent-wrapped
+npx @project1of1/agent-wrapped
 ```
 
 From a source checkout:
