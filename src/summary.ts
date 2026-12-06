@@ -95,7 +95,7 @@ export function printSummary(
   log("");
   log("  ccusage telemetry: disabled for this run");
   log(`  Written to ${outputPath}`);
-  log(`  View it       agent-wrapped view --out ${outputPath}`);
+  log(`  Open cards    npx @project1of1/agent-wrapped view --out ${outputPath}`);
 
   const warnings = snapshot.warnings.filter((warning) => warning.code !== "THIN_DATA");
   if (warnings.length > 0) {

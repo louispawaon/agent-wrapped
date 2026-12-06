@@ -60,4 +60,10 @@ describe("summary", () => {
     expect(summary(0)).toContain("0 days · longest 1");
     expect(summary(2)).toContain("2 days · longest 1");
   });
+
+  it("points at a viewer command that works under npx", () => {
+    expect(summary(1)).toContain(
+      "npx @project1of1/agent-wrapped view --out wrapped.json",
+    );
+  });
 });

@@ -439,3 +439,9 @@ Remaining limitations: Linux/Windows CI is pending; no real local usage or gener
 **Founder acceptance:** decisions accepted — name, persona calibration, streak anchor, timezone, and soft empty/low-data path. Final result acceptance pending.
 
 **Next action:** founder acceptance, first commit, and the deferred front-end/cards slice.
+
+**Update — interactive recap flow (2026-12-06)**
+
+- In a terminal, the CLI now asks for an optional name and opens the local viewer after writing the snapshot.
+- Piped and CI runs remain non-interactive: no prompt and no viewer unless `--view` is passed.
+- `--no-view` keeps a terminal run summary-only; `--name` skips the prompt.

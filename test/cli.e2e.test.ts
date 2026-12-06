@@ -399,5 +399,6 @@ describe("CLI end to end", () => {
     const result = run(["--help"]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Usage:");
+    expect(result.stdout).toContain("--no-view");
   });
 });

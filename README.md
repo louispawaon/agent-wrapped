@@ -4,7 +4,7 @@ A local, private year-in-review for coding-agent usage.
 
 Agent Wrapped reads the usage records your coding agents already keep on disk, summarizes your 2026, and writes an aggregate JSON snapshot you can use for cards, charts, or your own tools. Nothing is uploaded.
 
-**Status:** 0.1.0, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
+**Status:** 0.1.1, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
 
 **Website:** https://wrapped.project1of1.com
 
@@ -47,7 +47,7 @@ npm run build
 node dist/cli.js
 ```
 
-The default output is `./wrapped-2026.json`. The run also prints a summary to the terminal.
+The default output is `./wrapped-2026.json`. In a terminal, the run asks for an optional name, prints a summary, and opens the local viewer with your cards.
 
 ### Options
 
@@ -59,10 +59,11 @@ The default output is `./wrapped-2026.json`. The run also prints a summary to th
 | `--timezone <IANA>` | Report timezone. Default: the host timezone. Recorded in the snapshot. |
 | `--ccusage <path>` | Path to a `ccusage` 20.x JS binary or executable. |
 | `--force` | Replace an existing output file. |
-| `--view` | Open the local viewer after writing the snapshot. |
+| `--view` | Open the local viewer even in a non-interactive run. |
+| `--no-view` | Skip the local viewer in a terminal run. |
 | `--help` | Show help. |
 
-The CLI is non-interactive. It never prompts, even without a TTY.
+In a terminal, the CLI asks for an optional name (skip with Enter or `--name`) and opens the viewer after writing the snapshot. Piped and CI runs never prompt and never open the viewer unless `--view` is passed.
 
 ### Viewer
 
@@ -78,7 +79,7 @@ Or generate and open in one step:
 node dist/cli.js --view
 ```
 
-If `wrapped-2026.json` already exists, use `node dist/cli.js view` to open it, or add `--force` to `--view` to regenerate first. The viewer starts on `127.0.0.1`, opens your browser, and never uploads the snapshot. Swipe or scroll through the universal opener and the seven-card set. Each card runs a GSAP timeline: the background settles and drifts, the seam draws, the instrument marks move, the numbers count up, and the facts and stats attach. On the final card, **Save card** downloads a 1080×1920 PNG and **Share card** opens the native share sheet with the PNG; where file sharing is unavailable it copies the image to the clipboard, then falls back to a download. Reduced motion freezes the cards and the opener.
+In a terminal, `node dist/cli.js` and `npx @project1of1/agent-wrapped` already open the viewer after writing. Add `--no-view` to keep the run summary-only. If `wrapped-2026.json` already exists, use `node dist/cli.js view` to open it, or add `--force` to regenerate first. The viewer starts on `127.0.0.1`, opens your browser, and never uploads the snapshot. Swipe or scroll through the universal opener and the seven-card set. Each card runs a GSAP timeline: the background settles and drifts, the seam draws, the instrument marks move, the numbers count up, and the facts and stats attach. On the final card, **Save card** downloads a 1080×1920 PNG and **Share card** opens the native share sheet with the PNG; where file sharing is unavailable it copies the image to the clipboard, then falls back to a download. Reduced motion freezes the cards and the opener.
 
 The viewer also accepts a dropped `wrapped-2026.json` when it is opened without a local snapshot.
 

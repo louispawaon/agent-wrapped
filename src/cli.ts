@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { realpathSync } from "node:fs";
+import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -20,6 +21,7 @@ interface CliValues {
   handle?: string;
   help?: boolean;
   name?: string;
+  "no-view"?: boolean;
   out?: string;
   timezone?: string;
   view?: boolean;
@@ -38,12 +40,13 @@ Options:
   --timezone <IANA>  Report timezone (default: host timezone)
   --ccusage <path>   Path to the ccusage 20.x binary
   --force            Replace an existing output file
-  --view             Open the local viewer after writing the snapshot
+  --view             Open the local viewer even without a terminal
+  --no-view          Do not open the local viewer in a terminal
   --help             Show this help
 
-The CLI reads local usage through ccusage with telemetry disabled, writes an
-aggregate-only wrapped.json, and never uploads anything. The viewer runs on
-127.0.0.1 and never uploads the snapshot.`;
+In a terminal, the CLI asks for an optional name, writes the snapshot, then
+opens the local viewer. Piped or CI runs never prompt or open it unless --view
+is passed. The viewer runs on 127.0.0.1 and never uploads the snapshot.`;
 
 function textOption(value: string | undefined, label: string): string | null {
   if (value === undefined) {
@@ -59,6 +62,25 @@ function textOption(value: string | undefined, label: string): string | null {
   return trimmed;
 }
 
+function isInteractive(): boolean {
+  return process.stdin.isTTY === true && process.stdout.isTTY === true;
+}
+
+async function askName(): Promise<string | null> {
+  const readline = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await readline.question("Your name (optional, Enter to skip): ");
+    return textOption(answer, "Name");
+  } catch (error) {
+    if (error instanceof CliError) {
+      throw error;
+    }
+    return null;
+  } finally {
+    readline.close();
+  }
+}
+
 function parseCliArgs(argv: string[]): CliValues {
   try {
     const parsed = parseArgs({
@@ -70,6 +92,7 @@ function parseCliArgs(argv: string[]): CliValues {
         handle: { type: "string" },
         help: { type: "boolean" },
         name: { type: "string" },
+        "no-view": { type: "boolean" },
         out: { type: "string" },
         timezone: { type: "string" },
         view: { type: "boolean" },
@@ -94,8 +117,12 @@ export async function runCli(argv: string[], now: Date = new Date()): Promise<nu
     return 0;
   }
 
+  const interactive = isInteractive();
   const identity = {
-    name: textOption(values.name, "Name"),
+    name:
+      values.name === undefined && interactive
+        ? await askName()
+        : textOption(values.name, "Name"),
     handle: textOption(values.handle, "Handle"),
   };
   const timezone = resolveTimezone(values.timezone);
@@ -147,7 +174,7 @@ export async function runCli(argv: string[], now: Date = new Date()): Promise<nu
   );
   printSummary(snapshot, written);
 
-  if (values.view === true) {
+  if (values["no-view"] !== true && (values.view === true || interactive)) {
     await runView(["--out", written]);
   }
 
