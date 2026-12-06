@@ -20,7 +20,7 @@
     "node": ">=20"
   },
   "bin": {
-    "agent-wrapped": "./dist/cli.js"
+    "agent-wrapped": "dist/cli.js"
   },
   "files": [
     "dist",
