@@ -143,4 +143,21 @@ describe("renderTemplate", () => {
     const both = renderTemplate(read("mixer/07.html"), model({ identity_meta: "Ada · ada" }));
     expect(both).toContain('>Ada · ada</span>');
   });
+
+  it("shows the selected name once on every cover", () => {
+    for (const theme of [
+      "switcher",
+      "regular",
+      "mixer",
+      "loyalist",
+      "sprinter",
+      "your-year",
+    ]) {
+      const html = renderTemplate(
+        read(`${theme}/01.html`),
+        model({ identity_name: "Ada", identity_meta: "Ada", byline: "for Ada" }),
+      );
+      expect(html.match(/Ada/gu), theme).toHaveLength(1);
+    }
+  });
 });
