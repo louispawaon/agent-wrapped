@@ -25,10 +25,11 @@ describe("theme", () => {
     let peak = 0;
     let energy = 0;
     let monoEnergy = 0;
+    let nonFinite = 0;
     for (let i = 0; i < first.left.length; i++) {
       const left = first.left[i];
       const right = first.right[i];
-      expect(Number.isFinite(left) && Number.isFinite(right)).toBe(true);
+      if (!Number.isFinite(left) || !Number.isFinite(right)) nonFinite++;
       peak = Math.max(peak, Math.abs(left), Math.abs(right));
       energy += left * left + right * right;
       const mono = (left + right) / 2;
@@ -37,6 +38,7 @@ describe("theme", () => {
 
     const rms = Math.sqrt(energy / (first.left.length * 2));
     const monoRms = Math.sqrt(monoEnergy / first.left.length);
+    expect(nonFinite).toBe(0);
     expect(peak).toBeGreaterThan(0.2);
     expect(peak).toBeLessThanOrEqual(1);
     expect(rms).toBeGreaterThan(0.02);
