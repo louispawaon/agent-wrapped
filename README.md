@@ -6,6 +6,8 @@ Agent Wrapped reads the usage records your coding agents already keep on disk, s
 
 **Status:** 0.1.0, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
 
+**Website:** https://wrapped.project1of1.com
+
 ## What it does
 
 - Reads local usage through [`ccusage`](https://ccusage.com), covering the agents it supports, including Claude Code, Codex, and OpenCode.

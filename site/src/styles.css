@@ -43,6 +43,7 @@ button{font:inherit}
 .hero-copy h1{font-size:100px;font-weight:600;line-height:.84;letter-spacing:-.06em;margin-left:-6px}
 .hero-copy h1 .dot{color:var(--color-ground)}
 .hero-sub{max-width:430px;margin-top:24px;font-size:var(--text-body);line-height:1.45;letter-spacing:-.012em}
+.hero-agents{margin-top:14px;font-family:var(--font-paper);font-size:10px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;opacity:.58}
 .install{display:flex;flex-direction:column;gap:12px;margin-top:28px;width:fit-content;position:relative}
 .install-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border:1px solid transparent;border-radius:var(--radius-pill);background:var(--color-paper-ink);color:var(--color-paper);font-family:var(--font-paper);font-size:var(--text-label);line-height:1;letter-spacing:var(--tracking-label);text-transform:uppercase;cursor:pointer;transition:transform 160ms var(--ease-out),background 160ms ease,color 160ms ease}
 .install-btn:active{transform:scale(.97)}
@@ -165,9 +166,19 @@ button{font:inherit}
 .proof-num{font-size:var(--text-title);font-weight:600;line-height:.9;letter-spacing:-.04em}
 .proof-title{margin-top:12px;font-family:var(--font-paper);font-size:10px;line-height:1.3;letter-spacing:var(--tracking-label);text-transform:uppercase;opacity:.6}
 .proof-text{max-width:320px;margin-top:6px;font-family:var(--font-paper);font-size:13px;line-height:1.55;opacity:.78}
-.privacy-links{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:40px;font-family:var(--font-paper);font-size:10px;line-height:1;letter-spacing:var(--tracking-label);text-transform:uppercase}
-.privacy-links a{display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--color-paper-ink) 36%,transparent);opacity:.78;transition:opacity 160ms ease,border-color 160ms ease}
-.privacy-links a span{font-size:12px;line-height:1;transition:transform 160ms var(--ease-out)}
+.privacy-links,.faq-links{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:40px;font-family:var(--font-paper);font-size:10px;line-height:1;letter-spacing:var(--tracking-label);text-transform:uppercase}
+.privacy-links a,.faq-links a{display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--color-paper-ink) 36%,transparent);opacity:.78;transition:opacity 160ms ease,border-color 160ms ease}
+.privacy-links a span,.faq-links a span{font-size:12px;line-height:1;transition:transform 160ms var(--ease-out)}
+.faq{padding:var(--space-3xl) var(--space-gutter);background:var(--color-paper);color:var(--color-paper-ink);border-top:1px solid color-mix(in srgb,var(--color-paper-ink) 16%,transparent)}
+.faq-head{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:end}
+.faq h2{font-size:var(--text-brand);font-weight:600;line-height:.9;letter-spacing:var(--tracking-tight)}
+.faq-lede{max-width:420px;font-size:var(--text-body);line-height:1.45;letter-spacing:-.01em}
+.faq-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:56px}
+.faq-item{padding:24px 0;border-top:1px solid color-mix(in srgb,var(--color-paper-ink) 20%,transparent)}
+.faq-item h3{font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
+.faq-item p{max-width:420px;margin-top:10px;font-family:var(--font-paper);font-size:13px;line-height:1.6;opacity:.78}
+.faq-item a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--color-paper-ink) 35%,transparent)}
+.faq-item code{padding:1px 4px;border:1px solid color-mix(in srgb,var(--color-paper-ink) 14%,transparent);background:color-mix(in srgb,var(--color-paper-ink) 5%,transparent);font-family:var(--font-paper);font-size:.9em;white-space:nowrap}
 .proof-head{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:end;position:relative;z-index:1}
 .proof h2{font-size:var(--text-brand);font-weight:600;line-height:.9;letter-spacing:var(--tracking-tight)}
 .proof-intro{max-width:420px;font-size:var(--text-body);line-height:1.45;letter-spacing:-.01em}
@@ -219,8 +230,9 @@ button{font:inherit}
 .demo-link:hover{opacity:1;border-color:var(--color-paper-ink)}
 .dot:hover{background:var(--color-paper-ink)}
 .footer-links a:hover{border-color:currentColor}
-.privacy-links a:hover{opacity:1;border-color:var(--color-paper-ink)}
-.privacy-links a:hover span{transform:translateX(3px)}
+.privacy-links a:hover,.faq-links a:hover{opacity:1;border-color:var(--color-paper-ink)}
+.privacy-links a:hover span,.faq-links a:hover span{transform:translateX(3px)}
+.faq-item a:hover{color:var(--color-ground);text-decoration-color:var(--color-ground)}
 }
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
@@ -284,7 +296,7 @@ body{min-height:100vh}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wcard{transition:none}
 .hero-copy,.stage{animation:none}
-.hero-copy h1 .dot,.end h2 .dot{display:inline;width:auto;height:auto;padding:0;border:0;background:none;cursor:default;transition:none;color:var(--color-ground)}
+.hero-copy h1 .dot,.privacy h2 .dot,.faq h2 .dot,.end h2 .dot{display:inline;width:auto;height:auto;padding:0;border:0;background:none;cursor:default;transition:none;color:var(--color-ground)}
 .count-figure{display:inline-block;font-weight:inherit;font-variant-numeric:tabular-nums}
 .wcard-engine{padding:0;background:transparent;border:0;overflow:hidden}
 .wcard-engine .engine-frame{display:block;width:360px;height:640px;border:0;background:transparent;transform:scale(1.1666667);transform-origin:top left;pointer-events:none}
@@ -327,12 +339,19 @@ body{min-height:100vh}
 .halo{width:700px;height:700px}
 .privacy{padding:96px 32px}
 .privacy h2{font-size:64px}
+.faq{padding:96px 32px}
+.faq h2{font-size:64px}
+.faq-head{grid-template-columns:1fr 360px;gap:40px}
 .end{padding:96px 32px}
 .end-inner{grid-template-columns:1fr;gap:40px;align-items:start}
 .end h2{font-size:96px}
 .end-install{max-width:400px}
 .run-ghost span{font-size:360px}
 .footer{padding:40px 32px 44px}
+}
+@media (max-width:900px){
+.faq-head{grid-template-columns:1fr;gap:24px;align-items:start}
+.faq-list{grid-template-columns:1fr 1fr;gap:0 32px}
 }
 @media (max-width:640px){
 .nav{height:64px;padding:0 20px;gap:12px}
@@ -341,6 +360,7 @@ body{min-height:100vh}
 .hero{padding:32px 20px 56px;gap:28px}
 .hero-copy h1{font-size:clamp(46px,14.35vw,56px);line-height:.86}
 .hero-sub{font-size:16px;margin-top:18px}
+.hero-agents{font-size:9px;margin-top:12px}
 .install-wrap{max-width:100%;margin-top:24px}
 .install-command .ic-node{display:none}
 .demo-controls{margin-top:16px;gap:14px}
@@ -356,6 +376,14 @@ body{min-height:100vh}
 .proof-item{padding:18px 0}
 .proof-num{font-size:40px}
 .proof-text{max-width:none}
+.faq{padding:64px 20px}
+.faq-head{grid-template-columns:1fr;gap:20px;align-items:start}
+.faq h2{font-size:40px}
+.faq-lede{font-size:16px}
+.faq-list{grid-template-columns:1fr;gap:0;margin-top:40px}
+.faq-item{padding:20px 0}
+.faq-item h3{font-size:20px}
+.faq-item p{font-size:13px}
 .end{padding:64px 20px}
 .end-inner{grid-template-columns:1fr;gap:32px}
 .end h2{font-size:56px}

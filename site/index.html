@@ -4,25 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Agent Wrapped — Your agents kept the receipts.</title>
-<meta name="description" content="A local, private year-in-review for coding agents. The 2026 demo is below; install with one command.">
+<title>Agent Wrapped — A local year in review for coding agents</title>
+<meta name="description" content="A private 2026 year-in-review for your agents. Reads local logs, writes one aggregate file, and uploads nothing.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F4EFE3">
+<link rel="preload" href="/fonts/allo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://wrapped.project1of1.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wrapped.project1of1.com/">
 <meta property="og:site_name" content="Agent Wrapped">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Agent Wrapped — Your agents kept the receipts.">
-<meta property="og:description" content="A local, private year-in-review for coding agents. The 2026 demo is below; install with one command.">
+<meta property="og:description" content="A private 2026 year-in-review for your agents. Reads local logs, writes one aggregate file, and uploads nothing.">
 <meta property="og:image" content="https://wrapped.project1of1.com/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent Wrapped 2026: Your agents kept the receipts, with 2026 set in five persona colors.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Wrapped — Your agents kept the receipts.">
-<meta name="twitter:description" content="A local, private year-in-review for coding agents. The 2026 demo is below; install with one command.">
+<meta name="twitter:description" content="A private 2026 year-in-review for your agents. Reads local logs, writes one aggregate file, and uploads nothing.">
 <meta name="twitter:image" content="https://wrapped.project1of1.com/og.png">
 <meta name="twitter:image:alt" content="Agent Wrapped 2026: Your agents kept the receipts, with 2026 set in five persona colors.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wrapped.project1of1.com/#website",
+      "url": "https://wrapped.project1of1.com/",
+      "name": "Agent Wrapped",
+      "description": "A local, private year-in-review for coding-agent usage.",
+      "inLanguage": "en",
+      "mainEntity": { "@id": "https://wrapped.project1of1.com/#software" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wrapped.project1of1.com/#software",
+      "name": "Agent Wrapped",
+      "url": "https://wrapped.project1of1.com/",
+      "description": "A local, private year-in-review for coding-agent usage. Reads local logs through ccusage and writes an aggregate snapshot.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "0.1.0",
+      "downloadUrl": "https://www.npmjs.com/package/@project1of1/agent-wrapped",
+      "codeRepository": "https://github.com/louispawaon/agent-wrapped",
+      "license": "https://github.com/louispawaon/agent-wrapped/blob/main/LICENSE",
+      "image": "https://wrapped.project1of1.com/og.png",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wrapped.project1of1.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which coding agents does it support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agent Wrapped reads local usage through ccusage, including Claude Code, Codex, OpenCode, and other agents ccusage supports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompts, responses, source code, file paths, project names, or session IDs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does anything leave my machine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to 127.0.0.1. It writes one local JSON file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the spend number my real bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Spend is an API-equivalent estimate from ccusage and may be partial when pricing is missing. Use it as a usage signal, not an invoice."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
@@ -40,7 +119,8 @@
 <section class="hero" id="demo">
   <div class="hero-copy">
     <h1>Your agents<br>kept the<br>receipts<span class="dot">.</span></h1>
-    <p class="hero-sub">A private year-in-review for the coding agents on your machine. Run one command; the 2026 demo is below.</p>
+    <p class="hero-sub">A private year-in-review for the coding agents on your machine. Run one command.</p>
+    <p class="hero-agents">Works with Claude Code, Codex, OpenCode, and more</p>
     <div class="install-wrap" id="install"><button class="install-command" type="button" data-tone="ink" aria-label="Copy install command: npx @project1of1/agent-wrapped" data-doop-instance="cnxfvawa4s" data-doop-rev="1" data-doop-id="xqbox9">
   <span class="ic-prompt" aria-hidden="true" data-doop-part="mddn">$</span>
   <span class="ic-cmd" data-doop-part="ttbc">npx @project1of1/agent-wrapped</span>
@@ -138,7 +218,7 @@
 <section class="privacy" id="privacy">
   <div class="privacy-top">
     <div>
-      <h2>Nothing leaves<br>your machine.</h2>
+      <h2>Nothing leaves<br>your machine<span class="dot">.</span></h2>
       <p class="privacy-lede">Agent Wrapped reads local logs and writes a local file. Every ccusage call runs with --offline and telemetry off. The snapshot is aggregate-only: no prompts, responses, file paths, project names or session IDs.</p>
     </div>
   </div>
@@ -150,6 +230,35 @@
   <div class="privacy-links">
     <a href="/privacy/">Read the full Privacy Policy <span aria-hidden="true">→</span></a>
     <a href="/terms/">Read the Terms &amp; Conditions <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <h2 id="faq-title">Good questions.<br>Short answers<span class="dot">.</span></h2>
+    <p class="faq-lede">Agent Wrapped is a local tool for people who want the numbers without uploading the work.</p>
+  </div>
+  <div class="faq-list">
+    <article class="faq-item">
+      <h3>Which coding agents does it support?</h3>
+      <p>Agent Wrapped reads local usage through <a href="https://ccusage.com">ccusage</a>, including Claude Code, Codex, OpenCode, and other agents ccusage supports.</p>
+    </article>
+    <article class="faq-item">
+      <h3>What does it read?</h3>
+      <p>Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompts, responses, source code, file paths, project names, or session IDs.</p>
+    </article>
+    <article class="faq-item">
+      <h3>Does anything leave my machine?</h3>
+      <p>No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to <code>127.0.0.1</code>. It writes one local JSON file.</p>
+    </article>
+    <article class="faq-item">
+      <h3>Is the spend number my real bill?</h3>
+      <p>No. Spend is an API-equivalent estimate from ccusage and may be partial when pricing is missing. Use it as a usage signal, not an invoice.</p>
+    </article>
+  </div>
+  <div class="faq-links">
+    <a href="https://github.com/louispawaon/agent-wrapped">Source on GitHub <span aria-hidden="true">→</span></a>
+    <a href="https://www.npmjs.com/package/@project1of1/agent-wrapped">Package on npm <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -187,7 +296,7 @@
       <span class="brand-name">Agent Wrapped</span>
       <span class="brand-year">26</span>
     </div>
-    <div class="footer-links"><a href="#demo">Demo</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/third-party-notices.txt">Font licenses</a><a href="#run">Run it</a></div>
+    <div class="footer-links"><a href="#demo">Demo</a><a href="#faq">FAQ</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/third-party-notices.txt">Font licenses</a><a href="#run">Run it</a></div>
     
   </div>
   <div class="footer-bottom"><span>© 2026 Agent Wrapped</span><span>2026</span></div>

@@ -4,6 +4,14 @@
   "description": "Local, private year-in-review for coding-agent usage",
   "license": "MIT",
   "author": "louis",
+  "homepage": "https://wrapped.project1of1.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/louispawaon/agent-wrapped.git"
+  },
+  "bugs": {
+    "url": "https://github.com/louispawaon/agent-wrapped/issues"
+  },
   "keywords": [
     "agent",
     "wrapped",

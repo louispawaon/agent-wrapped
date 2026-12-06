@@ -1,6 +1,7 @@
 /* Legal pages: shared brand shell, long-form reading column. */
 .nav-links a[aria-current="page"]{opacity:1;border-color:var(--color-paper-ink)}
 .legal-main{padding:64px var(--space-gutter) 0}
+.legal-main.not-found{padding-bottom:96px}
 .legal-hero,.legal-summary,.legal-layout{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
 .legal-hero{padding:32px 0 0}
 .legal-hero h1{margin:0 0 0 -4px;font-size:clamp(64px,8vw,112px);font-weight:600;line-height:.84;letter-spacing:-.06em}
@@ -64,6 +65,7 @@
 .legal-page .nav-links a[href="/#demo"]{display:none}
 .legal-page .nav .btn{display:none}
 .legal-main{padding:32px 20px 0}
+.legal-main.not-found{padding-bottom:64px}
 .legal-hero{padding-top:16px}
 .legal-hero h1{font-size:clamp(52px,16vw,68px);margin-top:22px}
 .legal-lede{font-size:16px;margin-top:20px}

@@ -13,6 +13,8 @@ const mime = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 const failures = [];
 const check = (condition, message) => {
@@ -45,6 +47,49 @@ if (port === undefined) {
   throw new Error("Could not start the site check server.");
 }
 const base = `http://127.0.0.1:${port}/`;
+
+async function built(path) {
+  try {
+    return await readFile(resolve(root, path), "utf8");
+  } catch {
+    return "";
+  }
+}
+
+{
+  const home = await built("index.html");
+  const privacy = await built("privacy/index.html");
+  const terms = await built("terms/index.html");
+  const robots = await built("robots.txt");
+  const sitemap = await built("sitemap.xml");
+  const notFound = await built("404.html");
+
+  check(robots.includes("User-agent: *") && robots.includes("Sitemap: https://wrapped.project1of1.com/sitemap.xml"), "seo: robots.txt is missing the sitemap directive");
+  check(!robots.includes("<html"), "seo: robots.txt contains HTML");
+  for (const path of ["/", "/privacy/", "/terms/"]) {
+    check(sitemap.includes(`<loc>https://wrapped.project1of1.com${path}</loc>`), `seo: sitemap.xml is missing ${path}`);
+  }
+  check(notFound.includes('name="robots" content="noindex, follow"'), "seo: 404 page is missing noindex");
+  check(notFound.includes('href="/"'), "seo: 404 page has no home link");
+
+  check(home.includes("<title>Agent Wrapped — A local year in review for coding agents</title>"), "seo: homepage title is not descriptive");
+  check(home.includes('rel="canonical" href="https://wrapped.project1of1.com/"'), "seo: homepage canonical is missing");
+  check(home.includes('property="og:image" content="https://wrapped.project1of1.com/og.png"'), "seo: homepage OG image is not absolute");
+  check(home.includes('name="twitter:image:alt"'), "seo: homepage Twitter image alt is missing");
+  check(home.includes('"@type": "SoftwareApplication"'), "seo: homepage SoftwareApplication schema is missing");
+  check(home.includes('"@type": "FAQPage"'), "seo: homepage FAQ schema is missing");
+  check(home.includes("Which coding agents does it support?"), "seo: homepage FAQ content is missing");
+  check(!home.includes('name="robots" content="noindex'), "seo: homepage is noindex");
+
+  for (const [name, page, url] of [
+    ["privacy", privacy, "https://wrapped.project1of1.com/privacy/"],
+    ["terms", terms, "https://wrapped.project1of1.com/terms/"],
+  ]) {
+    check(page.includes(`rel="canonical" href="${url}"`), `seo: ${name} canonical is missing`);
+    check(page.includes('"@type": "WebPage"'), `seo: ${name} WebPage schema is missing`);
+    check(page.includes('name="robots" content="index, follow, max-image-preview:large"'), `seo: ${name} robots metadata is missing`);
+  }
+}
 
 async function open(browser, viewport, options = {}) {
   const context = await browser.newContext({ viewport, ...options });
@@ -257,5 +302,5 @@ if (failures.length > 0) {
   }
   process.exitCode = 1;
 } else {
-  console.log("site check passed: layout, engine cards, autoplay loop, no controls, reduced recap, copy, fallback, network, WebKit");
+  console.log("site check passed: SEO assets, layout, engine cards, autoplay loop, no controls, reduced recap, copy, fallback, network, WebKit");
 }

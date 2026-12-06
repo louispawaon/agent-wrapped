@@ -19,6 +19,7 @@ export default defineConfig({
         main: resolve(root, "index.html"),
         privacy: resolve(root, "privacy/index.html"),
         terms: resolve(root, "terms/index.html"),
+        notFound: resolve(root, "404.html"),
       },
     },
   },
