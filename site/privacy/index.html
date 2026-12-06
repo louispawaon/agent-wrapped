@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-doop-theme="switcher">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Privacy Policy — Agent Wrapped</title>
+<meta name="description" content="How Agent Wrapped keeps coding-agent usage on your machine, and what this website does with your visit.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4EFE3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — Agent Wrapped">
+<meta property="og:description" content="How Agent Wrapped keeps coding-agent usage on your machine, and what this website does with your visit.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy — Agent Wrapped">
+<meta name="twitter:description" content="How Agent Wrapped keeps coding-agent usage on your machine, and what this website does with your visit.">
+<meta name="twitter:image" content="/og.png">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/legal.css">
+</head>
+<body id="top" class="legal-page">
+<div class="color-strip" aria-hidden="true"><span data-doop-theme="switcher"></span><span data-doop-theme="regular"></span><span data-doop-theme="mixer"></span><span data-doop-theme="loyalist"></span><span data-doop-theme="sprinter"></span></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Agent Wrapped home">
+    <span class="spine" aria-hidden="true"><span class="bar b1" data-doop-theme="switcher"></span><span class="bar b2" data-doop-theme="regular"></span><span class="bar b3" data-doop-theme="mixer"></span><span class="bar b4" data-doop-theme="loyalist"></span><span class="bar b5" data-doop-theme="sprinter"></span></span>
+    <span class="brand-name">Agent Wrapped</span>
+    <span class="brand-year">26</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#demo">Demo</a>
+    <a href="/privacy/" aria-current="page">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </nav>
+  <div><a class="btn" href="/#install" data-doop-instance="c0lanc8nhd"><span class="btn-label">Install</span><span class="btn-arrow" aria-hidden="true">→</span></a></div>
+</header>
+
+<main class="legal-main">
+  <section class="legal-hero" aria-labelledby="legal-title">
+    <h1 id="legal-title">Privacy <br>Policy<span class="dot">.</span></h1>
+    <p class="legal-lede">Agent Wrapped is built to keep your coding-agent history on your machine. This policy explains what the tool reads, what it writes, and the little this website does with your visit.</p>
+    <dl class="legal-meta">
+      <div><dt>Last updated</dt><dd>December 6, 2026</dd></div>
+      <div><dt>Applies to</dt><dd>This website, the CLI, and the local viewer</dd></div>
+      <div><dt>Contact</dt><dd><a href="https://github.com/louispawaon/agent-wrapped/issues">GitHub Issues</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="legal-summary" aria-label="Privacy at a glance">
+    <div class="legal-summary-item">
+      <span class="legal-summary-num">0</span>
+      <span class="legal-summary-label">Uploads</span>
+      <p>The CLI has no HTTP client and sends nothing.</p>
+    </div>
+    <div class="legal-summary-item">
+      <span class="legal-summary-num">0</span>
+      <span class="legal-summary-label">Accounts</span>
+      <p>No sign-in, hosted dashboard, or remote copy.</p>
+    </div>
+    <div class="legal-summary-item">
+      <span class="legal-summary-num">0</span>
+      <span class="legal-summary-label">Tracking</span>
+      <p>No analytics, advertising pixels, or tracking cookies.</p>
+    </div>
+  </section>
+
+  <div class="legal-layout">
+    <aside class="legal-toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#who-we-are">Who we are</a></li>
+        <li><a href="#what-the-cli-reads">What the CLI reads</a></li>
+        <li><a href="#what-the-cli-sends">What the CLI sends</a></li>
+        <li><a href="#the-website">The website</a></li>
+        <li><a href="#sharing">Sharing and third parties</a></li>
+        <li><a href="#retention">Retention</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#rights">Your rights and choices</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#international">International visitors</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+      <a class="legal-top" href="#top">Back to top ↑</a>
+    </aside>
+
+    <article class="legal-doc">
+      <section class="legal-section" id="who-we-are">
+        <h2><span class="num" aria-hidden="true">01</span><span>Who we are</span></h2>
+        <p>Agent Wrapped is an independent project maintained by Louis Pawaon. In this policy, “Agent Wrapped,” “we,” “us,” and “our” refer to that project. This policy covers the <code>@project1of1/agent-wrapped</code> command-line tool, its local viewer, and this website.</p>
+        <p>It does not cover third-party services such as your coding agents, npm, GitHub, or the apps and platforms you use to share a file. Those services have their own privacy policies.</p>
+      </section>
+
+      <section class="legal-section" id="what-the-cli-reads">
+        <h2><span class="num" aria-hidden="true">02</span><span>What the CLI reads</span></h2>
+        <p>Agent Wrapped runs <a href="https://ccusage.com">ccusage</a> against the usage records that supported coding agents already keep on your machine. Those records may contain more than Agent Wrapped needs. The snapshot it writes is deliberately aggregate-only: it does not include prompts, responses, source code, file paths, project names, session IDs, model request details, or raw ccusage output.</p>
+        <p>The snapshot can include token totals, cache share, estimated spend, top agents and models, active days and weeks, streaks, session counts, the report period and timezone, pricing coverage, warnings, and daily token totals. It also includes a name and handle only if you pass <code>--name</code> or <code>--handle</code>.</p>
+        <p>By default the snapshot is written to <code>./wrapped-2026.json</code>. You choose another path with <code>--out</code>, and Agent Wrapped replaces an existing file only when you pass <code>--force</code>. The local viewer reads that file on your machine.</p>
+      </section>
+
+      <section class="legal-section" id="what-the-cli-sends">
+        <h2><span class="num" aria-hidden="true">03</span><span>What the CLI sends</span></h2>
+        <p>Nothing. The CLI has no HTTP client and does not check for updates. Every ccusage call runs with <code>--offline</code> and telemetry disabled, and Agent Wrapped does not change your global ccusage configuration. The viewer binds to <code>127.0.0.1</code> and never uploads the snapshot.</p>
+        <p>ccusage is a separate dependency. If you replace the pinned binary with <code>--ccusage</code> or <code>CCUSAGE_BIN</code>, review that build's behavior; its own documentation and privacy practices apply.</p>
+      </section>
+
+      <section class="legal-section" id="the-website">
+        <h2><span class="num" aria-hidden="true">04</span><span>The website</span></h2>
+        <p>This website is static. There are no accounts, comments, newsletters, waitlists, or hosted viewer. We do not use analytics, advertising pixels, or tracking cookies, and we do not ask you for personal information.</p>
+        <p>Like most websites, our hosting provider may process standard technical information—such as IP address, user agent, requested page, and time—in server logs to deliver and secure the site. We use that information only for those purposes and do not combine it with other data to identify you.</p>
+        <p>The copy button writes <code>npx @project1of1/agent-wrapped</code> to your clipboard through your browser. The demo runs entirely in your browser from a bundled sample snapshot; it does not read your machine, your logs, or the CLI output. The site's fonts, images, and scripts are served from the site, not from third-party CDNs.</p>
+      </section>
+
+      <section class="legal-section" id="sharing">
+        <h2><span class="num" aria-hidden="true">05</span><span>Sharing and third parties</span></h2>
+        <p>Nothing leaves your machine unless you move it. If you save a card, copy the JSON, or use a share sheet, your operating system, browser, messaging app, social network, or host handles the file under its own privacy policy. We do not receive a copy.</p>
+        <p>The project links to third-party services such as GitHub, npm, ccusage, and the coding agents you use. Their privacy practices are their own. If you open a GitHub issue, GitHub processes your account and the content you post under GitHub's policies; issues are public unless you use a private channel. Please do not put names, handles, or snapshot contents in a public issue unless you are comfortable making them public.</p>
+      </section>
+
+      <section class="legal-section" id="retention">
+        <h2><span class="num" aria-hidden="true">06</span><span>Retention</span></h2>
+        <p>We do not operate a remote server that stores your snapshot, account, or usage data, so there is no server-side copy for us to retain. Local snapshots and exported cards remain on your device until you delete them. Clipboard contents are managed by your operating system.</p>
+        <p>If you send us a message or open an issue, that content is retained in the relevant service until it is deleted or the project is archived. Hosting-provider logs are retained under that provider's policy.</p>
+      </section>
+
+      <section class="legal-section" id="security">
+        <h2><span class="num" aria-hidden="true">07</span><span>Security</span></h2>
+        <p>Local processing reduces exposure, but no software is perfectly secure. Protect your device and disk, keep Node.js and the project's dependencies current, and review a snapshot before you share it—it may contain the name and handle you supplied.</p>
+        <p>If you find a security issue, please use a private reporting channel if one is available and avoid posting sensitive details in a public issue.</p>
+      </section>
+
+      <section class="legal-section" id="rights">
+        <h2><span class="num" aria-hidden="true">08</span><span>Your rights and choices</span></h2>
+        <p>Depending on where you live, you may have rights to access, correct, delete, or object to the processing of your personal data. Because the CLI and website do not send us personal data, we may not hold information that can be retrieved or deleted. You can delete local snapshots and cards at any time.</p>
+        <p>If you believe we hold data about you—for example, in a support message—contact us using the details below. In the EEA or UK, you also have the right to complain to your local supervisory authority. In California, we do not sell or share personal information as those terms are defined by the CCPA/CPRA, and we do not use sensitive personal information to infer characteristics about you.</p>
+      </section>
+
+      <section class="legal-section" id="children">
+        <h2><span class="num" aria-hidden="true">09</span><span>Children</span></h2>
+        <p>The Service is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+      </section>
+
+      <section class="legal-section" id="international">
+        <h2><span class="num" aria-hidden="true">10</span><span>International visitors</span></h2>
+        <p>The website may be delivered by hosting infrastructure in countries other than yours. The CLI and viewer run locally on your device and do not transfer your snapshot to us. If you contact us, your message may be processed where we and the relevant platform operate.</p>
+      </section>
+
+      <section class="legal-section" id="changes">
+        <h2><span class="num" aria-hidden="true">11</span><span>Changes to this policy</span></h2>
+        <p>We may update this policy as the product or the law changes. We will post the revised version here and update the date at the top. If a change is material, we will call it out on the site or in the repository when practical. Continued use of the Service after an update means you accept the revised policy.</p>
+      </section>
+
+      <section class="legal-section" id="contact">
+        <h2><span class="num" aria-hidden="true">12</span><span>Contact</span></h2>
+        <p>Questions, privacy requests, or corrections: open an issue at <a href="https://github.com/louispawaon/agent-wrapped/issues">github.com/louispawaon/agent-wrapped/issues</a>. For security matters, use a private reporting channel if one is available, and do not include sensitive details in a public issue.</p>
+      </section>
+
+      <p class="legal-ending">Agent Wrapped · Privacy Policy · Last updated December 6, 2026</p>
+    </article>
+  </div>
+</main>
+
+<div class="color-strip" aria-hidden="true"><span data-doop-theme="switcher"></span><span data-doop-theme="regular"></span><span data-doop-theme="mixer"></span><span data-doop-theme="loyalist"></span><span data-doop-theme="sprinter"></span></div>
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="spine" aria-hidden="true"><span class="bar b1" data-doop-theme="switcher"></span><span class="bar b2" data-doop-theme="regular"></span><span class="bar b3" data-doop-theme="mixer"></span><span class="bar b4" data-doop-theme="loyalist"></span><span class="bar b5" data-doop-theme="sprinter"></span></span>
+      <span class="brand-name">Agent Wrapped</span>
+      <span class="brand-year">26</span>
+    </div>
+    <div class="footer-links"><a href="/#demo">Demo</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/#run">Run it</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Agent Wrapped</span><span>2026</span></div>
+</footer>
+</body>
+</html>

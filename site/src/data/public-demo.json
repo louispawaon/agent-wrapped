@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-06T00:03:00.006Z",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-06",
+    "timezone": "Asia/Manila"
+  },
+  "identity": {
+    "name": null,
+    "handle": null
+  },
+  "stats": {
+    "totalTokens": 13921623860,
+    "cacheReadShare": 0.973705171038668,
+    "spendUsd": 446.03517224449996,
+    "spendStatus": "partial",
+    "topSpendModel": {
+      "model": "gpt-6.1-sol",
+      "spendUsd": 174.2035424,
+      "share": 0.3905601020730896
+    },
+    "topAgent": {
+      "agent": "opencode",
+      "totalTokens": 12867807002,
+      "spendUsd": 169.1266796845,
+      "tokenShare": 0.9243035964340441,
+      "spendShare": 0.3791778994320901
+    },
+    "activeDays": 98,
+    "sessions": 744,
+    "sessionsStatus": "complete",
+    "activeWeeks": 18,
+    "currentStreakDays": 14,
+    "longestStreakDays": 27,
+    "busiestWeeks": [
+      {
+        "start": "2026-10-26",
+        "end": "2026-11-01",
+        "activeDays": 7
+      },
+      {
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "activeDays": 7
+      },
+      {
+        "start": "2026-11-09",
+        "end": "2026-11-15",
+        "activeDays": 7
+      }
+    ],
+    "topModels": [
+      {
+        "model": "deepseek-v4.1-flash",
+        "activeDays": 70
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "activeDays": 36
+      },
+      {
+        "model": "muse-spark-1.3-contributor",
+        "activeDays": 21
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "activeDays": 17
+      },
+      {
+        "model": "mimo-v2.5",
+        "activeDays": 9
+      }
+    ]
+  },
+  "activity": [
+    {
+      "date": "2026-01-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-01-31",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-02-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-03-31",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-04-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-05-31",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-06-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-09",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-11",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-12",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-26",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-29",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-07-31",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-01",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-02",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-03",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-07",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-08",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-09",
+      "totalTokens": 1329081
+    },
+    {
+      "date": "2026-08-10",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-11",
+      "totalTokens": 156326139
+    },
+    {
+      "date": "2026-08-12",
+      "totalTokens": 438813072
+    },
+    {
+      "date": "2026-08-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-15",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-16",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-17",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-18",
+      "totalTokens": 18388596
+    },
+    {
+      "date": "2026-08-19",
+      "totalTokens": 76685009
+    },
+    {
+      "date": "2026-08-20",
+      "totalTokens": 9105188
+    },
+    {
+      "date": "2026-08-21",
+      "totalTokens": 22066149
+    },
+    {
+      "date": "2026-08-22",
+      "totalTokens": 23966706
+    },
+    {
+      "date": "2026-08-23",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-24",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-25",
+      "totalTokens": 957927
+    },
+    {
+      "date": "2026-08-26",
+      "totalTokens": 56269524
+    },
+    {
+      "date": "2026-08-27",
+      "totalTokens": 69655213
+    },
+    {
+      "date": "2026-08-28",
+      "totalTokens": 34080536
+    },
+    {
+      "date": "2026-08-29",
+      "totalTokens": 159679028
+    },
+    {
+      "date": "2026-08-30",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-08-31",
+      "totalTokens": 9388287
+    },
+    {
+      "date": "2026-09-01",
+      "totalTokens": 47210921
+    },
+    {
+      "date": "2026-09-02",
+      "totalTokens": 40639927
+    },
+    {
+      "date": "2026-09-03",
+      "totalTokens": 25619561
+    },
+    {
+      "date": "2026-09-04",
+      "totalTokens": 79374500
+    },
+    {
+      "date": "2026-09-05",
+      "totalTokens": 28110782
+    },
+    {
+      "date": "2026-09-06",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-07",
+      "totalTokens": 932096
+    },
+    {
+      "date": "2026-09-08",
+      "totalTokens": 33146043
+    },
+    {
+      "date": "2026-09-09",
+      "totalTokens": 32905543
+    },
+    {
+      "date": "2026-09-10",
+      "totalTokens": 67647385
+    },
+    {
+      "date": "2026-09-11",
+      "totalTokens": 40798191
+    },
+    {
+      "date": "2026-09-12",
+      "totalTokens": 25548320
+    },
+    {
+      "date": "2026-09-13",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-14",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-15",
+      "totalTokens": 5955064
+    },
+    {
+      "date": "2026-09-16",
+      "totalTokens": 71403292
+    },
+    {
+      "date": "2026-09-17",
+      "totalTokens": 11542211
+    },
+    {
+      "date": "2026-09-18",
+      "totalTokens": 3867696
+    },
+    {
+      "date": "2026-09-19",
+      "totalTokens": 6387510
+    },
+    {
+      "date": "2026-09-20",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-21",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-22",
+      "totalTokens": 383975
+    },
+    {
+      "date": "2026-09-23",
+      "totalTokens": 54806962
+    },
+    {
+      "date": "2026-09-24",
+      "totalTokens": 211701129
+    },
+    {
+      "date": "2026-09-25",
+      "totalTokens": 32981735
+    },
+    {
+      "date": "2026-09-26",
+      "totalTokens": 65303579
+    },
+    {
+      "date": "2026-09-27",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-28",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-09-29",
+      "totalTokens": 29170601
+    },
+    {
+      "date": "2026-09-30",
+      "totalTokens": 11146998
+    },
+    {
+      "date": "2026-10-01",
+      "totalTokens": 40668285
+    },
+    {
+      "date": "2026-10-02",
+      "totalTokens": 67844621
+    },
+    {
+      "date": "2026-10-03",
+      "totalTokens": 56009342
+    },
+    {
+      "date": "2026-10-04",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-10-05",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-10-06",
+      "totalTokens": 16580354
+    },
+    {
+      "date": "2026-10-07",
+      "totalTokens": 19212568
+    },
+    {
+      "date": "2026-10-08",
+      "totalTokens": 75011908
+    },
+    {
+      "date": "2026-10-09",
+      "totalTokens": 306823740
+    },
+    {
+      "date": "2026-10-10",
+      "totalTokens": 5336629
+    },
+    {
+      "date": "2026-10-11",
+      "totalTokens": 6021723
+    },
+    {
+      "date": "2026-10-12",
+      "totalTokens": 29340675
+    },
+    {
+      "date": "2026-10-13",
+      "totalTokens": 176835899
+    },
+    {
+      "date": "2026-10-14",
+      "totalTokens": 101295533
+    },
+    {
+      "date": "2026-10-15",
+      "totalTokens": 143155497
+    },
+    {
+      "date": "2026-10-16",
+      "totalTokens": 101113447
+    },
+    {
+      "date": "2026-10-17",
+      "totalTokens": 730668
+    },
+    {
+      "date": "2026-10-18",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-10-19",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-10-20",
+      "totalTokens": 11770001
+    },
+    {
+      "date": "2026-10-21",
+      "totalTokens": 154664996
+    },
+    {
+      "date": "2026-10-22",
+      "totalTokens": 118561397
+    },
+    {
+      "date": "2026-10-23",
+      "totalTokens": 326569091
+    },
+    {
+      "date": "2026-10-24",
+      "totalTokens": 101240492
+    },
+    {
+      "date": "2026-10-25",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-10-26",
+      "totalTokens": 11227256
+    },
+    {
+      "date": "2026-10-27",
+      "totalTokens": 16814949
+    },
+    {
+      "date": "2026-10-28",
+      "totalTokens": 160883924
+    },
+    {
+      "date": "2026-10-29",
+      "totalTokens": 215870022
+    },
+    {
+      "date": "2026-10-30",
+      "totalTokens": 105240843
+    },
+    {
+      "date": "2026-10-31",
+      "totalTokens": 259359472
+    },
+    {
+      "date": "2026-11-01",
+      "totalTokens": 166163358
+    },
+    {
+      "date": "2026-11-02",
+      "totalTokens": 752214239
+    },
+    {
+      "date": "2026-11-03",
+      "totalTokens": 739656184
+    },
+    {
+      "date": "2026-11-04",
+      "totalTokens": 252626558
+    },
+    {
+      "date": "2026-11-05",
+      "totalTokens": 103755023
+    },
+    {
+      "date": "2026-11-06",
+      "totalTokens": 199007349
+    },
+    {
+      "date": "2026-11-07",
+      "totalTokens": 134756710
+    },
+    {
+      "date": "2026-11-08",
+      "totalTokens": 29098086
+    },
+    {
+      "date": "2026-11-09",
+      "totalTokens": 51472665
+    },
+    {
+      "date": "2026-11-10",
+      "totalTokens": 418681269
+    },
+    {
+      "date": "2026-11-11",
+      "totalTokens": 342220771
+    },
+    {
+      "date": "2026-11-12",
+      "totalTokens": 658719001
+    },
+    {
+      "date": "2026-11-13",
+      "totalTokens": 227535597
+    },
+    {
+      "date": "2026-11-14",
+      "totalTokens": 48219352
+    },
+    {
+      "date": "2026-11-15",
+      "totalTokens": 264097827
+    },
+    {
+      "date": "2026-11-16",
+      "totalTokens": 97495260
+    },
+    {
+      "date": "2026-11-17",
+      "totalTokens": 36870005
+    },
+    {
+      "date": "2026-11-18",
+      "totalTokens": 118566689
+    },
+    {
+      "date": "2026-11-19",
+      "totalTokens": 181219034
+    },
+    {
+      "date": "2026-11-20",
+      "totalTokens": 357295022
+    },
+    {
+      "date": "2026-11-21",
+      "totalTokens": 20845445
+    },
+    {
+      "date": "2026-11-22",
+      "totalTokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "totalTokens": 17576274
+    },
+    {
+      "date": "2026-11-24",
+      "totalTokens": 399834157
+    },
+    {
+      "date": "2026-11-25",
+      "totalTokens": 423569670
+    },
+    {
+      "date": "2026-11-26",
+      "totalTokens": 447610049
+    },
+    {
+      "date": "2026-11-27",
+      "totalTokens": 184203984
+    },
+    {
+      "date": "2026-11-28",
+      "totalTokens": 330507737
+    },
+    {
+      "date": "2026-11-29",
+      "totalTokens": 241883950
+    },
+    {
+      "date": "2026-11-30",
+      "totalTokens": 39313859
+    },
+    {
+      "date": "2026-12-01",
+      "totalTokens": 301916329
+    },
+    {
+      "date": "2026-12-02",
+      "totalTokens": 50824369
+    },
+    {
+      "date": "2026-12-03",
+      "totalTokens": 336389773
+    },
+    {
+      "date": "2026-12-04",
+      "totalTokens": 564483023
+    },
+    {
+      "date": "2026-12-05",
+      "totalTokens": 629223458
+    },
+    {
+      "date": "2026-12-06",
+      "totalTokens": 122293976
+    }
+  ],
+  "persona": {
+    "id": "mixer",
+    "label": "The Mixer",
+    "line": "You kept a rotating cast of models.",
+    "facts": [
+      "4 models each appeared on at least 4 days.",
+      "They spanned 4 months."
+    ],
+    "confidence": "high"
+  },
+  "sources": [
+    {
+      "agent": "opencode",
+      "totalTokens": 12867807002,
+      "spendUsd": 169.1266796845,
+      "activeDays": 96
+    },
+    {
+      "agent": "codex",
+      "totalTokens": 1053816858,
+      "spendUsd": 276.90849256,
+      "activeDays": 62
+    }
+  ],
+  "pricing": {
+    "mode": "calculate",
+    "offline": true,
+    "unpricedModels": [
+      "deepseek-v4-flash-free",
+      "mimo-v2.5-free",
+      "mimo-v2.6-flash-free",
+      "muse-spark-1.2-contributor-free",
+      "muse-spark-1.3-contributor-free",
+      "ox-alpha-free",
+      "seaglass-alpha-free",
+      "union-alpha",
+      "x-preview-f-free"
+    ],
+    "estimatedModels": []
+  },
+  "warnings": [
+    {
+      "code": "UNPRICED_MODELS",
+      "message": "9 model(s) had no pricing; spend is a lower bound."
+    },
+    {
+      "code": "PARTIAL_PRICING",
+      "message": "Some models were unpriced, so spend is a lower bound."
+    }
+  ]
+}
