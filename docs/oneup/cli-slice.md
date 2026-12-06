@@ -451,3 +451,4 @@ Remaining limitations: Linux/Windows CI is pending; no real local usage or gener
 - A terminal run reads only login names from the local GitHub CLI config (`hosts.yml`) and offers them as card names. Tokens are ignored; no `gh` subprocess or network call is made.
 - Identity is a single `name`: the GitHub login without `@`, or a typed name. The `--handle` flag is removed.
 - Legacy snapshots with `identity.handle` still open; cards fall back to it only when `name` is empty and never render both.
+- New snapshots keep `handle: null` so viewer versions from 0.1.x still accept them.

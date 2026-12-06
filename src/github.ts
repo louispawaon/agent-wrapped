@@ -12,15 +12,21 @@ export interface GithubAccounts {
   active: string | null;
 }
 
-function configDirectory(): string {
-  const override = process.env.GH_CONFIG_DIR;
-  if (override !== undefined && override !== "") {
-    return override;
+export function githubConfigDirectory(
+  platform: NodeJS.Platform = process.platform,
+  env: NodeJS.ProcessEnv = process.env,
+  home: string = homedir(),
+): string {
+  if (env.GH_CONFIG_DIR !== undefined && env.GH_CONFIG_DIR !== "") {
+    return env.GH_CONFIG_DIR;
   }
-  if (process.platform === "win32") {
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "GitHub CLI");
+  if (env.XDG_CONFIG_HOME !== undefined && env.XDG_CONFIG_HOME !== "") {
+    return join(env.XDG_CONFIG_HOME, "gh");
   }
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "gh");
+  if (platform === "win32" && env.APPDATA !== undefined && env.APPDATA !== "") {
+    return join(env.APPDATA, "GitHub CLI");
+  }
+  return join(home, ".config", "gh");
 }
 
 export function parseGithubHosts(text: string): GithubAccounts {
@@ -28,6 +34,7 @@ export function parseGithubHosts(text: string): GithubAccounts {
   let active: string | null = null;
   let inGithub = false;
   let usersIndent: number | null = null;
+  let loginIndent: number | null = null;
 
   for (const raw of text.split(/\r?\n/u)) {
     const line = raw.trim();
@@ -38,6 +45,7 @@ export function parseGithubHosts(text: string): GithubAccounts {
     if (indent === 0) {
       inGithub = line === "github.com:";
       usersIndent = null;
+      loginIndent = null;
       continue;
     }
     if (!inGithub) {
@@ -45,23 +53,25 @@ export function parseGithubHosts(text: string): GithubAccounts {
     }
     if (line === "users:") {
       usersIndent = indent;
+      loginIndent = null;
       continue;
     }
     if (usersIndent !== null) {
       if (indent > usersIndent) {
-        if (line.startsWith("oauth_token:")) {
-          continue;
-        }
-        const match = LOGIN.exec(line);
-        if (match !== null) {
-          const login = match[1] ?? "";
-          if (login !== "" && !logins.includes(login)) {
-            logins.push(login);
+        loginIndent ??= indent;
+        if (indent === loginIndent && !line.startsWith("oauth_token:")) {
+          const match = LOGIN.exec(line);
+          if (match !== null) {
+            const login = match[1] ?? "";
+            if (login !== "" && !logins.includes(login)) {
+              logins.push(login);
+            }
           }
         }
         continue;
       }
       usersIndent = null;
+      loginIndent = null;
     }
     const match = ACTIVE.exec(line);
     if (match !== null) {
@@ -69,11 +79,14 @@ export function parseGithubHosts(text: string): GithubAccounts {
     }
   }
 
+  if (logins.length === 0 && active !== null) {
+    logins.push(active);
+  }
   return { logins, active: logins.includes(active ?? "") ? active : null };
 }
 
 export async function detectGithubAccounts(
-  directory: string = configDirectory(),
+  directory: string = githubConfigDirectory(),
 ): Promise<GithubAccounts> {
   const text = await readFile(join(directory, "hosts.yml"), "utf8").catch(() => null);
   return text === null ? { logins: [], active: null } : parseGithubHosts(text);

@@ -4,7 +4,11 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { detectGithubAccounts, parseGithubHosts } from "../src/github.js";
+import {
+  detectGithubAccounts,
+  githubConfigDirectory,
+  parseGithubHosts,
+} from "../src/github.js";
 
 const directories: string[] = [];
 
@@ -56,6 +60,42 @@ describe("parseGithubHosts", () => {
         "github.com:\r\n    users:\r\n        # disabled: someone\r\n        alice:\r\n    user: alice\r\n",
       ),
     ).toEqual({ logins: ["alice"], active: "alice" });
+  });
+
+  it("uses the host-level user when there is no users block", () => {
+    expect(parseGithubHosts("github.com:\n    user: alice\n    oauth_token: secret\n")).toEqual({
+      logins: ["alice"],
+      active: "alice",
+    });
+  });
+
+  it("ignores nested keys under a login", () => {
+    expect(
+      parseGithubHosts(`github.com:
+    users:
+        alice:
+            metadata:
+            oauth_token:
+    user: alice
+`),
+    ).toEqual({ logins: ["alice"], active: "alice" });
+  });
+});
+
+describe("githubConfigDirectory", () => {
+  it("uses gh's precedence order", () => {
+    expect(githubConfigDirectory("win32", { GH_CONFIG_DIR: "/gh" }, "/home")).toBe("/gh");
+    expect(
+      githubConfigDirectory(
+        "win32",
+        { XDG_CONFIG_HOME: "/xdg", APPDATA: "C:\\Users\\Ada\\AppData\\Roaming" },
+        "/home",
+      ),
+    ).toBe(join("/xdg", "gh"));
+    expect(
+      githubConfigDirectory("win32", { APPDATA: "C:\\Users\\Ada\\AppData\\Roaming" }, "/home"),
+    ).toBe(join("C:\\Users\\Ada\\AppData\\Roaming", "GitHub CLI"));
+    expect(githubConfigDirectory("linux", {}, "/home")).toBe(join("/home", ".config", "gh"));
   });
 });
 

@@ -118,11 +118,11 @@ describe("CLI end to end", () => {
     expect(result.status, result.stderr).toBe(0);
     const snapshot = JSON.parse(await readFile(out, "utf8")) as {
       activity: { date: string; totalTokens: number }[];
-      identity: { name: string; handle?: string };
+      identity: { name: string; handle: null };
       period: { start: string; end: string };
       stats: { sessions: number; sessionsStatus: string; totalTokens: number };
     };
-    expect(snapshot.identity).toEqual({ name: "Alex" });
+    expect(snapshot.identity).toEqual({ name: "Alex", handle: null });
     expect(snapshot.stats.totalTokens).toBe(1_000);
     expect(snapshot.stats.sessions).toBe(1);
     expect(snapshot.stats.sessionsStatus).toBe("complete");
@@ -346,9 +346,9 @@ describe("CLI end to end", () => {
     });
     expect(empty.status, empty.stderr).toBe(0);
     const snapshot = JSON.parse(await readFile(out, "utf8")) as {
-      identity: { name: null };
+      identity: { name: null; handle: null };
     };
-    expect(snapshot.identity).toEqual({ name: null });
+    expect(snapshot.identity).toEqual({ name: null, handle: null });
 
     const control = run([...baseArgs(join(directory, "control.json")), "--name", "bad\u0007name"], {
       FAKE_CCUSAGE_DAILY: data.daily,

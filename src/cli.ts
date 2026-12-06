@@ -62,8 +62,14 @@ function textOption(value: string | undefined, label: string): string | null {
   return trimmed;
 }
 
-function isInteractive(): boolean {
-  return process.stdin.isTTY === true && process.stdout.isTTY === true;
+export function isInteractive(
+  input: { isTTY?: boolean } = process.stdin,
+  output: { isTTY?: boolean } = process.stdout,
+  env: NodeJS.ProcessEnv = process.env,
+): boolean {
+  const ci = env.CI;
+  const inCi = ci !== undefined && ci !== "" && ci !== "0" && ci.toLowerCase() !== "false";
+  return input.isTTY === true && output.isTTY === true && !inCi;
 }
 
 interface Prompt {
@@ -180,6 +186,8 @@ export async function runCli(argv: string[], now: Date = new Date()): Promise<nu
       values.name === undefined && interactive
         ? await askIdentity(await detectGithubAccounts())
         : textOption(values.name, "Name"),
+    // Kept null so 0.1.x viewers accept snapshots written by 0.2.x.
+    handle: null,
   };
   const timezone = resolveTimezone(values.timezone);
   const end = periodEnd(now, timezone.timeZone);
