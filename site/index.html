@@ -78,7 +78,7 @@
           "name": "What does it read?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompts, responses, source code, file paths, project names, or session IDs."
+            "text": "Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs."
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "Does anything leave my machine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to 127.0.0.1. It writes one local JSON file."
+            "text": "No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to 127.0.0.1. It writes one local JSON file and opens the local viewer."
           }
         },
         {
@@ -119,7 +119,7 @@
 <section class="hero" id="demo">
   <div class="hero-copy">
     <h1>Your agents<br>kept the<br>receipts<span class="dot">.</span></h1>
-    <p class="hero-sub">A private year-in-review for the coding agents on your machine. Run one command.</p>
+    <p class="hero-sub">A private year-in-review for the coding agents on your machine. One command opens your recap.</p>
     <p class="hero-agents">Works with Claude Code, Codex, OpenCode, and more</p>
     <div class="install-wrap" id="install"><button class="install-command" type="button" data-tone="ink" aria-label="Copy install command: npx @project1of1/agent-wrapped" data-doop-instance="cnxfvawa4s" data-doop-rev="1" data-doop-id="xqbox9">
   <span class="ic-prompt" aria-hidden="true" data-doop-part="mddn">$</span>
@@ -219,13 +219,13 @@
   <div class="privacy-top">
     <div>
       <h2>Nothing leaves<br>your machine<span class="dot">.</span></h2>
-      <p class="privacy-lede">Agent Wrapped reads local logs and writes a local file. Every ccusage call runs with --offline and telemetry off. The snapshot is aggregate-only: no prompts, responses, file paths, project names or session IDs.</p>
+      <p class="privacy-lede">Agent Wrapped reads local logs and writes a local file. Every ccusage call runs with --offline and telemetry off. The snapshot is aggregate-only: no prompt or response text, file paths, project names or session IDs.</p>
     </div>
   </div>
   <div class="privacy-proof">
     <div class="proof-item"><div class="proof-num">0</div><div class="proof-title">Uploads</div><p class="proof-text">The CLI has no HTTP client. Nothing is sent anywhere, not even a check for updates.</p></div>
     <div class="proof-item"><div class="proof-num">0</div><div class="proof-title">Accounts or share links</div><p class="proof-text">No sign-in, no hosted dashboard, no remote copy. The output is a file you own.</p></div>
-    <div class="proof-item"><div class="proof-num">1</div><div class="proof-title">Local JSON file</div><p class="proof-text">Aggregates only. Your name and handle are the only identity fields, and only if you pass them.</p></div>
+    <div class="proof-item"><div class="proof-num">1</div><div class="proof-title">Local JSON file</div><p class="proof-text">Aggregates only. Your name and handle are the only identity fields, and only if you enter or pass them.</p></div>
   </div>
   <div class="privacy-links">
     <a href="/privacy/">Read the full Privacy Policy <span aria-hidden="true">→</span></a>
@@ -245,11 +245,11 @@
     </article>
     <article class="faq-item">
       <h3>What does it read?</h3>
-      <p>Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompts, responses, source code, file paths, project names, or session IDs.</p>
+      <p>Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs.</p>
     </article>
     <article class="faq-item">
       <h3>Does anything leave my machine?</h3>
-      <p>No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to <code>127.0.0.1</code>. It writes one local JSON file.</p>
+      <p>No. The CLI has no HTTP client, every ccusage call runs offline with telemetry disabled, and the viewer binds to <code>127.0.0.1</code>. It writes one local JSON file and opens the local viewer.</p>
     </article>
     <article class="faq-item">
       <h3>Is the spend number my real bill?</h3>

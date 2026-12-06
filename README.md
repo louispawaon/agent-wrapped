@@ -19,7 +19,7 @@ Agent Wrapped reads the usage records your coding agents already keep on disk, s
 
 ## Privacy
 
-The snapshot contains aggregates only. It does not contain prompts, responses, file paths, project names, session IDs, model request details, or raw `ccusage` output. The only identity fields are the optional `--name` and `--handle` values you pass in.
+The snapshot contains aggregates only. It does not contain prompt or response text, file paths, project names, session IDs, model request details, or raw `ccusage` output. The only identity fields are the optional name (entered at the prompt or passed with `--name`) and handle (passed with `--handle`).
 
 Your agent logs stay on your machine. Agent Wrapped does not modify your global `ccusage` config and has no telemetry opt-in.
 
