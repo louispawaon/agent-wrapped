@@ -4,7 +4,7 @@ A local, private year-in-review for coding-agent usage.
 
 Agent Wrapped reads the usage records your coding agents already keep on disk, summarizes your 2026, and writes an aggregate JSON snapshot you can use for cards, charts, or your own tools. Nothing is uploaded.
 
-**Status:** 0.1.1, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
+**Status:** 0.2.0, early pre-release. Run it with `npx @project1of1/agent-wrapped`.
 
 **Website:** https://wrapped.project1of1.com
 
