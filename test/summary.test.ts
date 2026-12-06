@@ -8,7 +8,7 @@ function snapshot(currentStreakDays: number): Snapshot {
     schemaVersion: 1,
     generatedAt: "2026-12-05T00:00:00.000Z",
     period: { start: "2026-01-01", end: "2026-12-05", timezone: "UTC" },
-    identity: { name: null, handle: null },
+    identity: { name: null },
     stats: {
       totalTokens: 1_000,
       cacheReadShare: 0,

@@ -11,7 +11,7 @@ import {
   sessionRow,
 } from "./helpers.js";
 
-const identity = { name: null, handle: null };
+const identity = { name: null };
 const generatedAt = new Date("2026-02-01T00:00:00.000Z");
 
 function snapshot(daily: ReturnType<typeof dailyReport>, session: ReturnType<typeof sessionReport> | null) {

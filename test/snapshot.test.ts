@@ -8,6 +8,12 @@ describe("validateSnapshot", () => {
     expect(validateSnapshot(validSnapshot()).persona.id).toBe("mixer");
   });
 
+  it("accepts a legacy handle without a name", () => {
+    const snapshot = structuredClone(validSnapshot());
+    snapshot.identity = { name: null, handle: "ada" };
+    expect(validateSnapshot(snapshot).identity.handle).toBe("ada");
+  });
+
   it("rejects impossible calendar dates", () => {
     for (const value of ["2026-00-01", "2026-02-30"]) {
       const snapshot = structuredClone(validSnapshot());

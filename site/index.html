@@ -78,7 +78,7 @@
           "name": "What does it read?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs."
+            "text": "Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. On an interactive run it also reads the login names from your local GitHub CLI config to offer as card names, and ignores tokens. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs."
           }
         },
         {
@@ -225,7 +225,7 @@
   <div class="privacy-proof">
     <div class="proof-item"><div class="proof-num">0</div><div class="proof-title">Uploads</div><p class="proof-text">The CLI has no HTTP client. Nothing is sent anywhere, not even a check for updates.</p></div>
     <div class="proof-item"><div class="proof-num">0</div><div class="proof-title">Accounts or share links</div><p class="proof-text">No sign-in, no hosted dashboard, no remote copy. The output is a file you own.</p></div>
-    <div class="proof-item"><div class="proof-num">1</div><div class="proof-title">Local JSON file</div><p class="proof-text">Aggregates only. Your name and handle are the only identity fields, and only if you enter or pass them.</p></div>
+    <div class="proof-item"><div class="proof-num">1</div><div class="proof-title">Local JSON file</div><p class="proof-text">Aggregates only. Your name is the only identity field, and only if you enter or pass it.</p></div>
   </div>
   <div class="privacy-links">
     <a href="/privacy/">Read the full Privacy Policy <span aria-hidden="true">→</span></a>
@@ -245,7 +245,7 @@
     </article>
     <article class="faq-item">
       <h3>What does it read?</h3>
-      <p>Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs.</p>
+      <p>Token counts, model and agent names, dates, sessions, cache counters, and pricing metadata already on your machine. On an interactive run it also reads the login names from your local GitHub CLI config to offer as card names, and ignores tokens. The snapshot is aggregate-only: no prompt or response text, source code, file paths, project names, or session IDs.</p>
     </article>
     <article class="faq-item">
       <h3>Does anything leave my machine?</h3>

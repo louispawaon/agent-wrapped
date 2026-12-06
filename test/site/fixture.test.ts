@@ -37,7 +37,7 @@ describe("public demo fixture", () => {
   });
 
   it("keeps identity null", () => {
-    expect(fixture.identity).toEqual({ name: null, handle: null });
+    expect(fixture.identity).toEqual({ name: null });
   });
 
   it("contains no prompts, raw rows, file paths, or session ids", () => {

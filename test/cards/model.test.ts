@@ -8,7 +8,7 @@ function snapshot(overrides: Partial<Snapshot> = {}): Snapshot {
     schemaVersion: 1,
     generatedAt: "2026-12-06T00:00:00.000Z",
     period: { start: "2026-01-01", end: "2026-12-06", timezone: "Asia/Manila" },
-    identity: { name: null, handle: null },
+    identity: { name: null },
     stats: {
       totalTokens: 13_898_272_636,
       cacheReadShare: 0.9736755500526139,
@@ -184,27 +184,37 @@ describe("buildCardModel", () => {
     expect(model.values.pct).toBe("18%");
   });
 
-  it("falls back from name to handle, then to absent", () => {
-    expect(buildCardModel(snapshot({ identity: { name: "Ada", handle: "ada" } })).values).toMatchObject({
-      byline: "for Ada",
-      identity_meta: "Ada · ada",
-    });
-    expect(buildCardModel(snapshot({ identity: { name: null, handle: "ada" } })).values).toMatchObject({
-      byline: "for ada",
-      identity_meta: "ada",
-    });
-    expect(buildCardModel(snapshot({ identity: { name: "Ada", handle: null } })).values).toMatchObject({
+  it("shows one name and falls back to a legacy handle", () => {
+    expect(
+      buildCardModel(snapshot({ identity: { name: "Ada", handle: "ada" } })).values,
+    ).toMatchObject({
       byline: "for Ada",
       identity_meta: "Ada",
+      identity_name: "Ada",
+      handle_secondary: "",
     });
-    expect(buildCardModel(snapshot({ identity: { name: null, handle: "ada" } })).values).toMatchObject({
+    expect(
+      buildCardModel(snapshot({ identity: { name: null, handle: "ada" } })).values,
+    ).toMatchObject({
+      byline: "for ada",
+      identity_meta: "ada",
       identity_name: "ada",
       handle_secondary: "",
       opener_size: "42px",
     });
-    expect(buildCardModel(snapshot({ identity: { name: "Ada", handle: "ada" } })).values).toMatchObject({
+    expect(
+      buildCardModel(snapshot({ identity: { name: "Ada" } })).values,
+    ).toMatchObject({
+      byline: "for Ada",
+      identity_meta: "Ada",
       identity_name: "Ada",
-      handle_secondary: "ada",
+    });
+    expect(
+      buildCardModel(snapshot({ identity: { name: null } })).values,
+    ).toMatchObject({
+      byline: "",
+      identity_meta: "",
+      identity_name: "You",
     });
   });
 

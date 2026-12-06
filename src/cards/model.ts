@@ -73,7 +73,8 @@ export function buildCardModel(snapshot: Snapshot): CardModel {
   const { identity, persona, period, stats, sources, warnings } = snapshot;
   const name = identity.name ?? "";
   const handle = identity.handle ?? "";
-  const byline = name.length > 0 ? `for ${name}` : handle.length > 0 ? `for ${handle}` : "";
+  const displayName = name.length > 0 ? name : handle;
+  const byline = displayName.length > 0 ? `for ${displayName}` : "";
 
   const agents = [...sources].sort(
     (left, right) =>
@@ -223,16 +224,12 @@ export function buildCardModel(snapshot: Snapshot): CardModel {
   const cacheWidth = cachePercent === null ? "0%" : `${cachePercent}%`;
 
   const values: Record<string, string> = {
-    name,
-    handle,
-    opener_name: name.length > 0 ? name : handle,
+    name: displayName,
+    handle: "",
+    opener_name: displayName,
     opener_size:
-      (name.length > 0 ? name : handle).length > 24
-        ? "30px"
-        : (name.length > 0 ? name : handle).length > 16
-          ? "36px"
-          : "42px",
-    identity_meta: [name, handle].filter((part) => part.length > 0).join(" · "),
+      displayName.length > 24 ? "30px" : displayName.length > 16 ? "36px" : "42px",
+    identity_meta: displayName,
     byline,
     tokens: formatTokens(stats.totalTokens),
     tokens_exact: formatInteger(stats.totalTokens),
@@ -271,8 +268,8 @@ export function buildCardModel(snapshot: Snapshot): CardModel {
     persona_label: persona.label,
     persona_line: persona.line,
     line: persona.line,
-    identity_name: name.length > 0 ? name : handle.length > 0 ? handle : "You",
-    handle_secondary: name.length > 0 ? handle : "",
+    identity_name: displayName.length > 0 ? displayName : "You",
+    handle_secondary: "",
     fact_1: persona.facts[0] ?? "",
     fact_2: persona.facts[1] ?? "",
     mc: formatInteger(modelCount),

@@ -121,7 +121,8 @@
       <section class="legal-section" id="what-the-cli-reads">
         <h2><span class="num" aria-hidden="true">02</span><span>What the CLI reads</span></h2>
         <p>Agent Wrapped runs <a href="https://ccusage.com">ccusage</a> against the usage records that supported coding agents already keep on your machine. Those records may contain more than Agent Wrapped needs. The snapshot it writes is deliberately aggregate-only: it does not include prompt or response text, source code, file paths, project names, session IDs, model request details, or raw ccusage output.</p>
-        <p>The snapshot can include token totals, cache share, estimated spend, top agents and models, active days and weeks, streaks, session counts, the report period and timezone, pricing coverage, warnings, and daily token totals. It also includes an optional name (entered at the prompt or passed with <code>--name</code>) and handle (passed with <code>--handle</code>). Press Enter at the prompt to skip the name.</p>
+        <p>The snapshot can include token totals, cache share, estimated spend, top agents and models, active days and weeks, streaks, session counts, the report period and timezone, pricing coverage, warnings, and daily token totals. It also includes an optional name (entered at the prompt or passed with <code>--name</code>). Press Enter at the prompt to skip it.</p>
+        <p>On an interactive run, Agent Wrapped reads only the login names from your local GitHub CLI config to offer them as card names. It ignores tokens, does not call GitHub, and never uploads the config or the snapshot.</p>
         <p>By default the snapshot is written to <code>./wrapped-2026.json</code>. You choose another path with <code>--out</code>, and Agent Wrapped replaces an existing file only when you pass <code>--force</code>. The local viewer reads that file on your machine.</p>
       </section>
 
@@ -141,7 +142,7 @@
       <section class="legal-section" id="sharing">
         <h2><span class="num" aria-hidden="true">05</span><span>Sharing and third parties</span></h2>
         <p>Nothing leaves your machine unless you move it. If you save a card, copy the JSON, or use a share sheet, your operating system, browser, messaging app, social network, or host handles the file under its own privacy policy. We do not receive a copy.</p>
-        <p>The project links to third-party services such as GitHub, npm, ccusage, and the coding agents you use. Their privacy practices are their own. If you open a GitHub issue, GitHub processes your account and the content you post under GitHub's policies; issues are public unless you use a private channel. Please do not put names, handles, or snapshot contents in a public issue unless you are comfortable making them public.</p>
+        <p>The project links to third-party services such as GitHub, npm, ccusage, and the coding agents you use. Their privacy practices are their own. If you open a GitHub issue, GitHub processes your account and the content you post under GitHub's policies; issues are public unless you use a private channel. Please do not put names or snapshot contents in a public issue unless you are comfortable making them public.</p>
       </section>
 
       <section class="legal-section" id="retention">
@@ -152,7 +153,7 @@
 
       <section class="legal-section" id="security">
         <h2><span class="num" aria-hidden="true">07</span><span>Security</span></h2>
-        <p>Local processing reduces exposure, but no software is perfectly secure. Protect your device and disk, keep Node.js and the project's dependencies current, and review a snapshot before you share it—it may contain the name and handle you supplied.</p>
+        <p>Local processing reduces exposure, but no software is perfectly secure. Protect your device and disk, keep Node.js and the project's dependencies current, and review a snapshot before you share it—it may contain the name you supplied.</p>
         <p>If you find a security issue, please use a private reporting channel if one is available and avoid posting sensitive details in a public issue.</p>
       </section>
 

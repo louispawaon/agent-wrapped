@@ -445,3 +445,9 @@ Remaining limitations: Linux/Windows CI is pending; no real local usage or gener
 - In a terminal, the CLI now asks for an optional name and opens the local viewer after writing the snapshot.
 - Piped and CI runs remain non-interactive: no prompt and no viewer unless `--view` is passed.
 - `--no-view` keeps a terminal run summary-only; `--name` skips the prompt.
+
+**Update — GitHub identity and one-name cards (2026-12-06)**
+
+- A terminal run reads only login names from the local GitHub CLI config (`hosts.yml`) and offers them as card names. Tokens are ignored; no `gh` subprocess or network call is made.
+- Identity is a single `name`: the GitHub login without `@`, or a typed name. The `--handle` flag is removed.
+- Legacy snapshots with `identity.handle` still open; cards fall back to it only when `name` is empty and never render both.

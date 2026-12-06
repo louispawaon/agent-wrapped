@@ -106,7 +106,7 @@ describe("CLI end to end", () => {
     const log = join(directory, "calls.jsonl");
     const data = fixture();
     const result = run(
-      [...baseArgs(out), "--name", "Alex", "--handle", "@alex"],
+      [...baseArgs(out), "--name", "Alex"],
       {
         FAKE_CCUSAGE_DAILY: data.daily,
         FAKE_CCUSAGE_LOG: log,
@@ -118,11 +118,11 @@ describe("CLI end to end", () => {
     expect(result.status, result.stderr).toBe(0);
     const snapshot = JSON.parse(await readFile(out, "utf8")) as {
       activity: { date: string; totalTokens: number }[];
-      identity: { name: string; handle: string };
+      identity: { name: string; handle?: string };
       period: { start: string; end: string };
       stats: { sessions: number; sessionsStatus: string; totalTokens: number };
     };
-    expect(snapshot.identity).toEqual({ name: "Alex", handle: "@alex" });
+    expect(snapshot.identity).toEqual({ name: "Alex" });
     expect(snapshot.stats.totalTokens).toBe(1_000);
     expect(snapshot.stats.sessions).toBe(1);
     expect(snapshot.stats.sessionsStatus).toBe("complete");
@@ -340,15 +340,15 @@ describe("CLI end to end", () => {
     const directory = await makeTemporaryDirectory();
     const out = join(directory, "wrapped.json");
     const data = fixture();
-    const empty = run([...baseArgs(out), "--name", "   ", "--handle", "  "], {
+    const empty = run([...baseArgs(out), "--name", "   "], {
       FAKE_CCUSAGE_DAILY: data.daily,
       FAKE_CCUSAGE_SESSION: data.session,
     });
     expect(empty.status, empty.stderr).toBe(0);
     const snapshot = JSON.parse(await readFile(out, "utf8")) as {
-      identity: { name: null; handle: null };
+      identity: { name: null };
     };
-    expect(snapshot.identity).toEqual({ name: null, handle: null });
+    expect(snapshot.identity).toEqual({ name: null });
 
     const control = run([...baseArgs(join(directory, "control.json")), "--name", "bad\u0007name"], {
       FAKE_CCUSAGE_DAILY: data.daily,
@@ -356,6 +356,12 @@ describe("CLI end to end", () => {
     });
     expect(control.status).toBe(1);
     expect(control.stderr).toContain("control characters");
+  });
+
+  it("rejects the removed --handle flag", () => {
+    const result = run(["--handle", "@alex"]);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("--handle");
   });
 
   it("rejects a missing ccusage binary and an unsupported version", async () => {

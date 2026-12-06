@@ -19,7 +19,9 @@ Agent Wrapped reads the usage records your coding agents already keep on disk, s
 
 ## Privacy
 
-The snapshot contains aggregates only. It does not contain prompt or response text, file paths, project names, session IDs, model request details, or raw `ccusage` output. The only identity fields are the optional name (entered at the prompt or passed with `--name`) and handle (passed with `--handle`).
+The snapshot contains aggregates only. It does not contain prompt or response text, file paths, project names, session IDs, model request details, or raw `ccusage` output. The only identity field is the optional name (entered at the prompt or passed with `--name`).
+
+In a terminal, Agent Wrapped reads only the login names from your local GitHub CLI config to offer them as card names. It ignores tokens, does not call GitHub, and never uploads the config or the snapshot.
 
 Your agent logs stay on your machine. Agent Wrapped does not modify your global `ccusage` config and has no telemetry opt-in.
 
@@ -47,15 +49,14 @@ npm run build
 node dist/cli.js
 ```
 
-The default output is `./wrapped-2026.json`. In a terminal, the run asks for an optional name, prints a summary, and opens the local viewer with your cards.
+The default output is `./wrapped-2026.json`. In a terminal, the run reads the login names from your local GitHub CLI config, lets you pick one or type a different name, prints a summary, and opens the local viewer with your cards.
 
 ### Options
 
 | Option | Description |
 |---|---|
 | `--out <path>` | Output path. Default: `./wrapped-2026.json`. Missing parent directories are created. |
-| `--name <name>` | Optional name stored in the snapshot. |
-| `--handle <handle>` | Optional handle stored in the snapshot. |
+| `--name <name>` | Name on your cards. Skips the identity prompt. |
 | `--timezone <IANA>` | Report timezone. Default: the host timezone. Recorded in the snapshot. |
 | `--ccusage <path>` | Path to a `ccusage` 20.x JS binary or executable. |
 | `--force` | Replace an existing output file. |
@@ -156,7 +157,7 @@ The snapshot is deliberately small and stable. Abridged example:
     "end": "2026-12-05",
     "timezone": "America/Los_Angeles"
   },
-  "identity": { "name": null, "handle": null },
+  "identity": { "name": null },
   "stats": {
     "totalTokens": 1240000000,
     "cacheReadShare": 0.62,

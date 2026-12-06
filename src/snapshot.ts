@@ -38,7 +38,8 @@ const PeriodSchema = z
 const IdentitySchema = z
   .object({
     name: z.string().min(1).nullable(),
-    handle: z.string().min(1).nullable(),
+    // Legacy 0.1.x field. New snapshots omit it; old ones must keep opening.
+    handle: z.string().min(1).nullable().optional(),
   })
   .strict();
 

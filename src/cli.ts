@@ -8,6 +8,7 @@ import { parseArgs } from "node:util";
 import { checkVersion, resolveCcusage, runReport } from "./ccusage.js";
 import { computeSnapshot } from "./compute.js";
 import { CliError } from "./errors.js";
+import { detectGithubAccounts, type GithubAccounts } from "./github.js";
 import { parseDailyReport, parseSessionReport, type SessionReport } from "./reports.js";
 import { validateSnapshot } from "./snapshot.js";
 import { printSummary } from "./summary.js";
@@ -18,7 +19,6 @@ import { writeSnapshotAtomic } from "./write.js";
 interface CliValues {
   ccusage?: string;
   force?: boolean;
-  handle?: string;
   help?: boolean;
   name?: string;
   "no-view"?: boolean;
@@ -35,8 +35,7 @@ Usage:
 
 Options:
   --out <path>       Output snapshot path (default: ./wrapped-2026.json)
-  --name <name>      Optional name for the snapshot
-  --handle <handle>  Optional handle for the snapshot
+  --name <name>      Name on your cards (skips the identity prompt)
   --timezone <IANA>  Report timezone (default: host timezone)
   --ccusage <path>   Path to the ccusage 20.x binary
   --force            Replace an existing output file
@@ -44,9 +43,10 @@ Options:
   --no-view          Do not open the local viewer in a terminal
   --help             Show this help
 
-In a terminal, the CLI asks for an optional name, writes the snapshot, then
-opens the local viewer. Piped or CI runs never prompt or open it unless --view
-is passed. The viewer runs on 127.0.0.1 and never uploads the snapshot.`;
+In a terminal, the CLI reads local GitHub CLI logins, asks which name to use,
+then writes the snapshot and opens the local viewer. Piped or CI runs never
+prompt, read GitHub logins, or open the viewer unless --view is passed. The
+viewer runs on 127.0.0.1 and never uploads the snapshot.`;
 
 function textOption(value: string | undefined, label: string): string | null {
   if (value === undefined) {
@@ -66,18 +66,76 @@ function isInteractive(): boolean {
   return process.stdin.isTTY === true && process.stdout.isTTY === true;
 }
 
-async function askName(): Promise<string | null> {
-  const readline = createInterface({ input: process.stdin, output: process.stdout });
+interface Prompt {
+  question(query: string): Promise<string>;
+}
+
+async function askName(prompt: Prompt): Promise<string | null> {
+  return textOption(await prompt.question("Your name (optional, Enter to skip): "), "Name");
+}
+
+function accountMenu(accounts: GithubAccounts): string {
+  const lines = ["GitHub accounts found on this machine:"];
+  accounts.logins.forEach((login, index) => {
+    const active = login === accounts.active ? " (active)" : "";
+    lines.push(`  ${index + 1}. ${login}${active}`);
+  });
+  lines.push(`  ${accounts.logins.length + 1}. Skip`);
+  lines.push(`  ${accounts.logins.length + 2}. Type a different name`);
+  const fallback = accounts.active ?? accounts.logins[0] ?? "";
+  const defaultIndex = Math.max(1, accounts.logins.indexOf(fallback) + 1);
+  return `${lines.join("\n")}\nChoose [${defaultIndex}]: `;
+}
+
+async function askIdentity(accounts: GithubAccounts): Promise<string | null> {
+  const prompt = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await readline.question("Your name (optional, Enter to skip): ");
-    return textOption(answer, "Name");
+    if (accounts.logins.length === 0) {
+      return await askName(prompt);
+    }
+    if (accounts.logins.length === 1) {
+      const login = accounts.logins[0] ?? "";
+      const answer = (
+        await prompt.question(`Found GitHub account ${login}. Use it on your cards? [Y/n] `)
+      )
+        .trim()
+        .toLowerCase();
+      return answer === "" || answer === "y" || answer === "yes"
+        ? login
+        : await askName(prompt);
+    }
+    for (;;) {
+      const answer = (await prompt.question(accountMenu(accounts))).trim();
+      if (answer === "") {
+        return accounts.active ?? accounts.logins[0] ?? null;
+      }
+      if (/^\d+$/u.test(answer)) {
+        const choice = Number.parseInt(answer, 10);
+        if (choice >= 1 && choice <= accounts.logins.length) {
+          return accounts.logins[choice - 1] ?? null;
+        }
+        if (choice === accounts.logins.length + 1) {
+          return null;
+        }
+        if (choice === accounts.logins.length + 2) {
+          return await askName(prompt);
+        }
+      }
+      const login = accounts.logins.find(
+        (entry) => entry.toLowerCase() === answer.replace(/^@/u, "").toLowerCase(),
+      );
+      if (login !== undefined) {
+        return login;
+      }
+      console.log(`Choose 1-${accounts.logins.length + 2}.`);
+    }
   } catch (error) {
     if (error instanceof CliError) {
       throw error;
     }
     return null;
   } finally {
-    readline.close();
+    prompt.close();
   }
 }
 
@@ -89,7 +147,6 @@ function parseCliArgs(argv: string[]): CliValues {
       options: {
         ccusage: { type: "string" },
         force: { type: "boolean" },
-        handle: { type: "string" },
         help: { type: "boolean" },
         name: { type: "string" },
         "no-view": { type: "boolean" },
@@ -121,9 +178,8 @@ export async function runCli(argv: string[], now: Date = new Date()): Promise<nu
   const identity = {
     name:
       values.name === undefined && interactive
-        ? await askName()
+        ? await askIdentity(await detectGithubAccounts())
         : textOption(values.name, "Name"),
-    handle: textOption(values.handle, "Handle"),
   };
   const timezone = resolveTimezone(values.timezone);
   const end = periodEnd(now, timezone.timeZone);
