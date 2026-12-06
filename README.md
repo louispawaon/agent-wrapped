@@ -64,7 +64,7 @@ The default output is `./wrapped-2026.json`. In a terminal, the run reads the lo
 | `--no-view` | Skip the local viewer in a terminal run. |
 | `--help` | Show help. |
 
-In a terminal, the CLI asks for an optional name (skip with Enter or `--name`) and opens the viewer after writing the snapshot. Piped and CI runs never prompt and never open the viewer unless `--view` is passed.
+In a terminal, the CLI offers local GitHub logins and an optional name, then opens the viewer after writing the snapshot. Pass `--name` to skip the identity prompt. Piped and CI runs never prompt and never open the viewer unless `--view` is passed.
 
 ### Viewer
 
@@ -157,7 +157,7 @@ The snapshot is deliberately small and stable. Abridged example:
     "end": "2026-12-05",
     "timezone": "America/Los_Angeles"
   },
-  "identity": { "name": null },
+  "identity": { "name": null, "handle": null },
   "stats": {
     "totalTokens": 1240000000,
     "cacheReadShare": 0.62,
@@ -205,7 +205,7 @@ The snapshot is deliberately small and stable. Abridged example:
 }
 ```
 
-The real `activity` array has one entry for every date from `period.start` through `period.end`, zero-filled.
+The real `activity` array has one entry for every date from `period.start` through `period.end`, zero-filled. New snapshots keep `handle` as `null` so 0.1.x viewers still accept them; cards use `name` only.
 
 ## Reading the numbers
 
