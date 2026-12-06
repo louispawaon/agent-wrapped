@@ -321,8 +321,31 @@ describe("buildCardModel", () => {
     );
     const cells = model.values.calendar.match(/<i class="[^"]*"/gu) ?? [];
     expect(cells).toHaveLength(126);
-    expect(cells.filter((cell) => cell === '<i class="day"')).toHaveLength(1);
     expect(cells.filter((cell) => cell === '<i class="day out"')).toHaveLength(3);
+    const active = cells.filter(
+      (cell) => !cell.includes("day gap") && !cell.includes("day out"),
+    );
+    expect(active).toHaveLength(1);
+    expect(active[0]).toMatch(/^<i class="day (half|other|stripes|bolt|curve)"/u);
+  });
+
+  it("varies the Mixer calendar shapes across active days", () => {
+    const activity = Array.from({ length: 12 }, (_, index) => ({
+      date: `2026-02-${String(index + 1).padStart(2, "0")}`,
+      totalTokens: 1,
+    }));
+    const model = buildCardModel(
+      snapshot({
+        period: { start: "2026-01-01", end: "2026-02-28", timezone: "UTC" },
+        activity,
+      }),
+    );
+    const shapes = new Set(
+      [...model.values.calendar.matchAll(/<i class="day (half|other|stripes|bolt|curve)"/gu)].map(
+        (match) => match[1],
+      ),
+    );
+    expect(shapes.size).toBeGreaterThan(1);
   });
 
   it("keeps the 53rd week when the year ends in ISO week 53", () => {

@@ -132,13 +132,24 @@ export function buildCardModel(snapshot: Snapshot): CardModel {
   const calendarEnd = weekStart(period.end);
   const calendarStart = addDays(calendarEnd, -17 * 7);
   const activeByDate = new Map(active.map((entry) => [entry.date, entry.totalTokens]));
+  // shortcut: the snapshot has no per-day model leader, so the four Mixer
+  // shapes are a stable date mosaic; upgrade when activity carries a leader.
+  const shapes = ["half", "half", "other", "half", "stripes", "half", "bolt", "half", "curve"];
+  const shapeFor = (date: string): string => {
+    let hash = 2166136261;
+    for (let index = 0; index < date.length; index++) {
+      hash ^= date.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return shapes[(hash >>> 0) % shapes.length] ?? "half";
+  };
   const calendar = Array.from({ length: 18 * 7 }, (_, index) => {
     const date = addDays(calendarStart, index);
     if (date < period.start || date > period.end) {
       return '<i class="day out"><b></b></i>';
     }
     return (activeByDate.get(date) ?? 0) > 0
-      ? '<i class="day"><b></b></i>'
+      ? `<i class="day ${shapeFor(date)}"><b></b></i>`
       : '<i class="day gap"><b></b></i>';
   }).join("");
 
