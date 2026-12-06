@@ -38,7 +38,7 @@
     "dev:web": "tsc -p tsconfig.json && vite --config web/vite.config.ts",
     "preview:site": "vite preview --config site/vite.config.ts",
     "prepublishOnly": "npm test && npm run build",
-    "test": "tsc -p tsconfig.json && vitest run",
+    "test": "tsc -p tsconfig.json && node scripts/make-executable.mjs && vitest run",
     "start": "node dist/cli.js",
     "theme": "node scripts/make-theme.mjs"
   },
