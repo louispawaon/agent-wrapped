@@ -1,0 +1,12 @@
+.superpowers/
+node_modules/
+dist/
+dist-site/
+coverage/
+.DS_Store
+/wrapped-2026.json
+/demo/
+/docs/oneup/evidence/
+
+# Persona concept and brand exploration stay internal.
+/docs/oneup/persona-*

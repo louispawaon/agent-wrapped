@@ -1,0 +1,63 @@
+{
+  "name": "agent-wrapped",
+  "version": "0.1.0",
+  "description": "Local, private year-in-review for coding-agent usage",
+  "license": "MIT",
+  "author": "louis",
+  "keywords": [
+    "agent",
+    "wrapped",
+    "year-in-review",
+    "ccusage",
+    "claude-code",
+    "codex",
+    "opencode",
+    "tokens",
+    "local-first"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-wrapped": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json --noEmit && vite build --config web/vite.config.ts && node scripts/make-executable.mjs",
+    "build:core": "tsc -p tsconfig.json",
+    "build:site": "npm run build:core && tsc -p site/tsconfig.json --noEmit && vite build --config site/vite.config.ts",
+    "check:site": "node scripts/check-site.mjs",
+    "dev:site": "vite --config site/vite.config.ts",
+    "dev:web": "tsc -p tsconfig.json && vite --config web/vite.config.ts",
+    "preview:site": "vite preview --config site/vite.config.ts",
+    "prepublishOnly": "npm test && npm run build",
+    "test": "tsc -p tsconfig.json && vitest run",
+    "start": "node dist/cli.js",
+    "theme": "node scripts/make-theme.mjs"
+  },
+  "dependencies": {
+    "ccusage": "20.1.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "gsap": "^3.15.1",
+    "html-to-image": "^1.11.13",
+    "playwright": "1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^4.0.18"
+  }
+}
