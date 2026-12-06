@@ -2,7 +2,7 @@
 
 ## Fonts
 
-The Agent Wrapped viewer bundles the fonts below. Each is licensed under the
+The Agent Wrapped viewer and website bundle the fonts below. Each is licensed under the
 SIL Open Font License, Version 1.1 (OFL-1.1). They are not covered by the
 project's MIT license. The full OFL text follows the notices.
 
@@ -30,8 +30,8 @@ project's MIT license. The full OFL text follows the notices.
   Project Authors (https://github.com/paper-design/paper-mono.git). Source:
   https://github.com/paper-design/paper-mono
 
-The font files are bundled solely to render the Agent Wrapped viewer and are
-not sold separately.
+The font files are bundled solely to render the Agent Wrapped viewer and website
+and are not sold separately.
 
 ---
 
